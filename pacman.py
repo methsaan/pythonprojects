@@ -4,7 +4,7 @@ WIDTH=1000
 HEIGHT=1000
 
 MAZE_WIDTH=5
-MAZE_HEIGHT=6
+MAZE_HEIGHT=10
 
 import random
 import time
@@ -35,15 +35,15 @@ class Maze:
         # Available x-coordinates (spots with no connections) for each row
         # For example: For a 3x3 grid where (2,1), (0,1) and (2,2) have no
         #              connections, unvisited = [[], [0, 2], [2]].
-        #unvisited = [list(range(self.width)) for y in range(self.height)]
+        unvisited = [list(range(self.width)) for y in range(self.height)]
 
         # Set (0, 0) to taken
-        #unvisited[0] = list(range(1, self.width))
+        unvisited[0] = list(range(1, self.width))
         pathLen = 1
-        #print("Unvisited:")
-        #for x in unvisited:
-        #    print(x)
-        #time.sleep(2)
+        print("Unvisited:")
+        for x in unvisited:
+            print(x)
+        time.sleep(2)
 
         while True:
             # All adjacent grid spots
@@ -53,42 +53,53 @@ class Maze:
             adjacent.append((pathNode[0], pathNode[1] + 1))
             adjacent.append((pathNode[0], pathNode[1] - 1))
 
-            # Valid adjacent connections
+            # Eliminate invalid adjacent connections and store valid ones
             options = []
             for x in range(len(adjacent)):
                 if adjacent[x][0] in [self.width, -1] or \
-                   adjacent[x][1] in [self.height, -1]:
+                     adjacent[x][1] in [self.height, -1]:
                     # Out of grid bounds, eliminate option
                     pass
-                elif adjacent[x] in self.graph[pathNode]:
-                    # Connection already exists, eliminate option
-                    pass
                 elif len(self.graph[adjacent[x]]) > 0:
-                    # Cycle detected, eliminate option
+                    # Already connected to current or previous path, eliminate option
                     pass
                 else:
                     options.append(adjacent[x])
             if options == []:
-                #print("Unvisited:")
-                #for x in unvisited:
-                #    print(x)
-                #time.sleep(2)
-                #unvisitedRowsIdx = [i for i in range(len(unvisited)) \
-                #                    if len(unvisited[i]) > 0]
-                #if len(unvisitedRowsIdx) == 0:
-                #    break
-                #randRowIdx = random.choice(unvisitedRowsIdx)
-                #randColIdx = random.choice(unvisited[randRowIdx])
-                #pathNode = (randRowIdx, randColIdx)
-                #pathLen = 1
-                break
+                print("DONE\nUnvisited:")
+                for x in unvisited:
+                    print(x)
+                time.sleep(2)
+                unvisitedRowsIdx = [i for i in range(len(unvisited)) \
+                                    if len(unvisited[i]) > 0]
+                print("unvisitedRowsIdx:", unvisitedRowsIdx)
+                if len(unvisitedRowsIdx) == 0:
+                    break
+                randRowIdx = random.choice(unvisitedRowsIdx)
+                print("randRowIdx:", randRowIdx)
+                randColIdx = random.choice(unvisited[randRowIdx])
+                print("randColIdx:", randColIdx)
+                pathNode = (randColIdx, randRowIdx)
+                unvisited[pathNode[1]] = [i for i in unvisited[pathNode[1]] \
+                                          if i != pathNode[0]]
+                print("NEW PATH:", pathNode)
+                print("Inserted", pathNode, "Unvisited:")
+                for x in unvisited:
+                    print(x)
+                time.sleep(2)
+                pathLen = 1
+                #break
             else:
                 choice = random.choice(options)
                 self.graph[pathNode].append(choice)
                 self.graph[choice].append(pathNode)
                 pathNode = choice
-                #unvisited[pathNode[1]] = [i for i in unvisited[pathNode[1]] \
-                #                          if i != pathNode[0]]
+                unvisited[pathNode[1]] = [i for i in unvisited[pathNode[1]] \
+                                          if i != pathNode[0]]
+                print("Inserted", pathNode, "Unvisited:")
+                for x in unvisited:
+                    print(x)
+                time.sleep(2)
                 pathLen += 1
     def traverse(self):
         visited = []
@@ -106,4 +117,5 @@ class Maze:
 
 myMaze = Maze(MAZE_WIDTH, MAZE_HEIGHT)
 myMaze.setup()
+print("\n\nMain\n\n")
 myMaze.traverse()
