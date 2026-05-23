@@ -9,8 +9,8 @@
 
 ## To-do:
 - [X] Maze generation: Create a single random path with an arbitrary length
-- [ ] Maze generation: Create multiple independent paths
-- [ ] Maze generation: Connect paths from leftover squares
+- [X] Maze generation: Create multiple independent paths
+- [X] Maze generation: Connect paths from leftover squares
+- [ ] Create and run test suite for DSU, MazeNode and Maze
 - [ ] Graphics: Draw maze grid using the graph
-- [ ] Ghost movement: Find the shortest path between one square and another
 - [ ] Ghost movement: Efficiently track shortest path continuously with moving targets
